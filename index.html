@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iqra | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated Canvas Background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Floating Orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">IQ<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="pages/about.html">About</a></li>
+      <li><a href="pages/skills.html">Skills</a></li>
+      <li><a href="pages/projects.html">Projects</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Hello, World! 👋</p>
+      <h1 class="hero-title">
+        I'm <span class="gradient-text">Iqra</span>
+      </h1>
+      <div class="typewriter-wrap">
+        <span class="typewriter" id="typewriter"></span><span class="cursor">|</span>
+      </div>
+      <p class="hero-desc">
+        A passionate Computer Science student crafting modern digital experiences 
+        through clean code and creative design.
+      </p>
+      <div class="hero-btns">
+        <a href="pages/projects.html" class="btn-primary">View My Work</a>
+        <a href="pages/contact.html" class="btn-outline">Let's Connect</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Projects</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years Learning</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Dedication</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <div class="avatar-ring"></div>
+          <div class="avatar-inner">
+            <span class="avatar-initials">IQ</span>
+          </div>
+        </div>
+        <div class="floating-badge badge1">💻 CS Student</div>
+        <div class="floating-badge badge2">🚀 Developer</div>
+        <div class="floating-badge badge3">🎨 Designer</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-dot"></div>
+    <span>Scroll Down</span>
+  </div>
+
+  <script src="js/canvas.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

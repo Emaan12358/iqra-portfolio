@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | Iqra Portfolio</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius);
+      padding: 40px;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent-grad);
+    }
+    .about-initials-big {
+      font-size: 120px;
+      font-weight: 800;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .about-name {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .about-role {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-cyan);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .about-content h2 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 8px;
+    }
+    .about-content p {
+      color: var(--text-secondary);
+      line-height: 1.9;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .info-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .info-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .info-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .timeline {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 44px;
+      bottom: -40px;
+      width: 1px;
+      background: var(--border-glass);
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-dot {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.2));
+      border: 1px solid var(--border-glass);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .timeline-content { flex: 1; }
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-cyan);
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .timeline-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .value-card {
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .value-icon { font-size: 36px; margin-bottom: 16px; }
+    .value-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .value-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <nav class="navbar">
+    <div class="nav-logo">IQ<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-hero">
+    <p class="page-eyebrow">Who I Am</p>
+    <h1 class="page-title">About <span class="gradient-text">Me</span></h1>
+    <p class="page-subtitle">A curious mind exploring the intersection of technology and creativity.</p>
+  </div>
+
+  <section class="section">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card">
+          <div class="about-initials-big">IQ</div>
+          <div class="about-name">Iqra</div>
+          <div class="about-role">CS Student & Developer</div>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <h2>Passionate about <span class="gradient-text">building</span></h2>
+        <p>Hi! I'm Iqra, a Computer Science student who loves turning complex problems into elegant, user-friendly solutions. My journey in tech started with curiosity and grew into a full-blown passion for development.</p>
+        <p>I specialize in web development — from crafting responsive HTML/CSS layouts to building dynamic React applications. I'm always learning new technologies and pushing my boundaries.</p>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Degree</div>
+            <div class="info-value">BS Computer Science</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Focus</div>
+            <div class="info-value">Web Development</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Location</div>
+            <div class="info-value">Pakistan 🇵🇰</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Status</div>
+            <div class="info-value">Open to Opportunities</div>
+          </div>
+        </div>
+        <a href="contact.html" class="btn-primary">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div style="max-width:1100px; margin: 0 auto;">
+      <h2 class="section-title reveal">My <span class="gradient-text">Journey</span></h2>
+      <div class="section-line reveal"></div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">🎓</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2021 — PRESENT</div>
+            <div class="timeline-title">BS Computer Science</div>
+            <div class="timeline-desc">Enrolled in a rigorous CS program covering algorithms, software engineering, data structures, AI/ML, and modern web development.</div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">💻</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2022</div>
+            <div class="timeline-title">Started Web Development</div>
+            <div class="timeline-desc">Began learning HTML, CSS, and JavaScript. Built my first responsive websites and fell in love with frontend development.</div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">⚛️</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2023</div>
+            <div class="timeline-title">Learned React & Modern JS</div>
+            <div class="timeline-desc">Dived into React ecosystem — hooks, context API, React Router, and building real-world multi-page applications with APIs.</div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">🚀</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2024 — NOW</div>
+            <div class="timeline-title">Full-Stack & Projects</div>
+            <div class="timeline-desc">Building complete web projects, learning Next.js, exploring machine learning, and preparing for professional opportunities.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div style="max-width:1100px; margin: 0 auto;">
+      <h2 class="section-title reveal">My <span class="gradient-text">Values</span></h2>
+      <div class="section-line reveal"></div>
+      <div class="values-grid">
+        <div class="glass-card value-card reveal">
+          <div class="value-icon">🎯</div>
+          <div class="value-title">Focus</div>
+          <div class="value-text">I believe in deep work. When I'm on a problem, I'm fully committed to solving it the right way.</div>
+        </div>
+        <div class="glass-card value-card reveal">
+          <div class="value-icon">📚</div>
+          <div class="value-title">Continuous Learning</div>
+          <div class="value-text">Technology evolves daily. I'm always reading, building, and expanding my knowledge.</div>
+        </div>
+        <div class="glass-card value-card reveal">
+          <div class="value-icon">🤝</div>
+          <div class="value-title">Collaboration</div>
+          <div class="value-text">Great products are built by great teams. I thrive in environments where ideas are shared and challenged.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/canvas.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
